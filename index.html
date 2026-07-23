@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h2>GCTU Student Portal</h2>
+        </div>
+        <nav>
+            <button onclick="showSection('login')">Login</button>
+            <button onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('courses')">Courses</button>
+            <button onclick="showSection('grades')">Grades</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Login Section -->
+        <section id="login" class="portal-section active">
+            <div class="card">
+                <h2>Student Login</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" placeholder="e.g., 420261001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn">Sign In</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="portal-section">
+            <h2>Welcome Back, <span id="studentName">Student</span>!</h2>
+            <div class="grid">
+                <div class="card info-box">
+                    <h3>Program</h3>
+                    <p>BSc. Computer Science</p>
+                </div>
+                <div class="card info-box">
+                    <h3>Academic Level</h3>
+                    <p>Level 200 - Semester 2</p>
+                </div>
+                <div class="card info-box">
+                    <h3>GPA</h3>
+                    <p>3.85 / 4.00</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Registration Section -->
+        <section id="courses" class="portal-section">
+            <h2>Registered Courses</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credit Hours</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="courseTableBody">
+                    <tr>
+                        <td>CS201</td>
+                        <td>Fundamental Software Engineering</td>
+                        <td>3</td>
+                        <td><span class="badge active-badge">Enrolled</span></td>
+                    </tr>
+                    <tr>
+                        <td>CS203</td>
+                        <td>Database Management Systems</td>
+                        <td>3</td>
+                        <td><span class="badge active-badge">Enrolled</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Grades Section -->
+        <section id="grades" class="portal-section">
+            <h2>Academic Results</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CS201</td>
+                        <td>Fundamental Software Engineering</td>
+                        <td>A</td>
+                        <td>Excellent</td>
+                    </tr>
+                    <tr>
+                        <td>CS203</td>
+                        <td>Database Management Systems</td>
+                        <td>A</td>
+                        <td>Excellent</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
